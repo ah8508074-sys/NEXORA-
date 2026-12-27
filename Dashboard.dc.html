@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NEXORA Dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--navy:#0B1A3A;--muted:#5C6780;--line:#E6EAF2;--blue:#3B82F6;--blue2:#6AA6FF}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--navy);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.db{display:grid;grid-template-columns:248px minmax(0,1fr);background:#fff}
+.sb{background:linear-gradient(180deg,#0B1A3A,#10224A);color:#A9B6D3;padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:#fff;padding:4px 12px 24px}
+.mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--blue2),#2563EB);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}
+.nv{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:500;transition:background .2s,color .2s}
+.nv:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nv.on{color:#fff;background:rgba(59,130,246,.2);box-shadow:inset 3px 0 0 var(--blue2)}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mn{min-width:0}
+.tb{height:72px;display:flex;align-items:center;gap:12px;padding:0 32px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(10px)}
+.sr{flex:1;max-width:420px;display:flex;align-items:center;gap:10px;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;color:var(--muted);background:#F7F9FD}
+.sr input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:var(--navy)}
+.bell{position:relative;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--muted);flex:none;cursor:pointer}
+.bell::after{content:"";position:absolute;top:9px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--blue);border:1.5px solid #fff}
+.bell .ico{width:18px;height:18px}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:#EEF4FF;color:var(--blue);flex:none}
+.ct{padding:32px;display:grid;gap:20px}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{font:800 26px/1.2 Inter;letter-spacing:-.02em;margin:0}
+.sub{color:var(--muted);font-size:14px;margin-top:6px}
+.btn{height:40px;padding:0 16px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 14px Inter;border:0;background:linear-gradient(135deg,var(--blue),#2563EB);color:#fff;box-shadow:0 8px 20px rgba(59,130,246,.3);cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cd{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0;transition:box-shadow .25s}
+.cd:hover{box-shadow:0 16px 36px rgba(11,26,58,.07)}
+.sl{font-size:13px;color:var(--muted);font-weight:500;display:flex;justify-content:space-between;align-items:center}
+.iw{width:34px;height:34px;border-radius:10px;background:#EEF4FF;color:var(--blue);display:grid;place-items:center}
+.sv{font:800 28px/1 Inter;letter-spacing:-.02em;margin-top:16px}
+.dl{font-size:13px;margin-top:10px;color:var(--muted)}
+.up{color:#15803D;font-weight:600}
+.g21{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px}
+.g11{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.ttl{font-weight:700;font-size:16px}
+.sm{font-size:13px;color:var(--muted);margin-top:4px}
+.lk{font-size:13px;font-weight:600;color:var(--blue)}
+.seg{display:flex;background:#F2F5FA;border-radius:10px;padding:3px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg span{padding:6px 12px;border-radius:8px}
+.seg .on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(11,26,58,.1)}
+.lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:10px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;font-size:14px}
+.row+.row{border-top:1px solid #F0F3F9}
+.av2{width:34px;height:34px;border-radius:10px;background:#EEF4FF;color:var(--blue);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.grow{flex:1;min-width:0}
+.nm{font-weight:600}
+.mt{color:var(--muted);font-size:13px}
+.amt{font-weight:700;white-space:nowrap}
+.chip{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.ok{background:#E8F7EE;color:#15803D}.pd{background:#FFF6E0;color:#B45309}.od{background:#FDECEC;color:#B91C1C}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}
+th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);padding:0 12px 10px 0;white-space:nowrap}
+td{padding:13px 12px 13px 0;border-top:1px solid #F0F3F9;white-space:nowrap}
+.task{display:flex;gap:12px;align-items:flex-start;padding:14px 0;font-size:14px;cursor:pointer}
+.task+.task{border-top:1px solid #F0F3F9}
+.task input{margin-top:3px;accent-color:#2563EB;width:16px;height:16px;flex:none}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px;margin-top:8px}
+.ti{display:grid;grid-template-columns:12px 1fr;gap:14px;font-size:14px}
+.ti i{width:10px;height:10px;border-radius:50%;background:var(--blue);margin-top:6px;box-shadow:0 0 0 4px #EEF4FF}
+.ti i.g{background:#22C55E;box-shadow:0 0 0 4px #E8F7EE}
+.ti i.a{background:#F59E0B;box-shadow:0 0 0 4px #FFF6E0}
+.ti i.r{background:#EF4444;box-shadow:0 0 0 4px #FDECEC}
+@media (max-width:1180px){.db{grid-template-columns:80px minmax(0,1fr)}.sb{padding:20px 12px;align-items:center}.brand{padding:4px 0 20px}.lb{display:none}.nv{padding:12px;justify-content:center}.brand .lb{display:none}.st{grid-template-columns:repeat(2,minmax(0,1fr))}.g21,.g11{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){.db{grid-template-columns:minmax(0,1fr)}.sb{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:10px 12px;gap:4px;align-items:center}.brand{display:none}.nv{flex:none;padding:8px 12px;justify-content:flex-start}.lb{display:inline}.tb{padding:0 16px;gap:10px}.sr{max-width:none}.ct{padding:16px}.st,.tl{grid-template-columns:minmax(0,1fr)}.hd .btn{width:100%}}
+</style>
+</helmet>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-ov" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-cu" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+<symbol id="i-inv" viewBox="0 0 24 24"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
+<symbol id="i-pay" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+<symbol id="i-task" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="i-an" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+<symbol id="i-ai" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21h4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+</defs></svg>
+
+<div class="db">
+<aside class="sb">
+<div class="brand"><span class="mark">N</span><span class="lb">NEXORA</span></div>
+<a class="nv on" href="#" aria-current="page"><svg class="ico"><use href="#i-ov"/></svg><span class="lb">Overview</span></a>
+<a class="nv" href="#"><svg class="ico"><use href="#i-cu"/></svg><span class="lb">Customers</span></a>
+<a class="nv" href="#"><svg class="ico"><use href="#i-inv"/></svg><span class="lb">Invoices</span></a>
+<a class="nv" href="#"><svg class="ico"><use href="#i-pay"/></svg><span class="lb">Payments</span></a>
+<a class="nv" href="#"><svg class="ico"><use href="#i-task"/></svg><span class="lb">Tasks</span></a>
+<a class="nv" href="#"><svg class="ico"><use href="#i-an"/></svg><span class="lb">Analytics</span></a>
+<a class="nv" href="#"><svg class="ico"><use href="#i-ai"/></svg><span class="lb">AI Assistant</span></a>
+<a class="nv" href="#"><svg class="ico"><use href="#i-set"/></svg><span class="lb">Settings</span></a>
+</aside>
+
+<div class="mn">
+<header class="tb">
+<label class="sr"><svg class="ico"><use href="#i-search"/></svg><input type="search" placeholder="Search customers, invoices..." aria-label="Search"></label>
+<button class="bell" aria-label="Notifications"><svg class="ico"><use href="#i-bell"/></svg></button>
+<div class="av" aria-label="Sara Malik">SM</div>
+</header>
+
+<main class="ct">
+<div class="hd">
+<div><h1>Good morning, Sara</h1><div class="sub">Here's what's happening with your business today.</div></div>
+<button class="btn">New invoice</button>
+</div>
+
+<div class="st">
+<div class="cd"><div class="sl">Total Revenue<span class="iw"><svg class="ico"><use href="#i-pay"/></svg></span></div><div class="sv">$656,400</div><div class="dl"><span class="up">+12.4%</span> vs last year</div></div>
+<div class="cd"><div class="sl">Total Customers<span class="iw"><svg class="ico"><use href="#i-cu"/></svg></span></div><div class="sv">1,842</div><div class="dl"><span class="up">+86</span> added this month</div></div>
+<div class="cd"><div class="sl">Pending Invoices<span class="iw"><svg class="ico"><use href="#i-inv"/></svg></span></div><div class="sv">128</div><div class="dl">$23,740 outstanding</div></div>
+<div class="cd"><div class="sl">Monthly Growth<span class="iw"><svg class="ico"><use href="#i-an"/></svg></span></div><div class="sv">+10.5%</div><div class="dl">December: $84k vs $76k</div></div>
+</div>
+
+<div class="g21">
+<section class="cd">
+<div class="ch"><div><div class="ttl">Revenue overview</div><div class="sm">Monthly revenue, Jan to Dec 2026</div></div><div class="seg"><span class="on">12M</span><span>6M</span><span>30D</span></div></div>
+<div style="font:800 30px Inter;margin-top:20px;letter-spacing:-.02em">$656,400</div>
+<svg viewBox="0 0 560 200" preserveAspectRatio="none" style="width:100%;height:220px;display:block;margin-top:8px" role="img" aria-label="Monthly revenue rising from about 32k in January to 84k in December">
+<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B82F6" stop-opacity=".28"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0"/></linearGradient></defs>
+<path d="M0 40H560M0 80H560M0 120H560M0 160H560" stroke="#EEF2F8" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"/>
+<path d="M0,129 L50,118 L100,124 L150,106 L200,97 L250,101 L300,80 L350,72 L400,76 L450,55 L500,46 L550,30 L560,30 L560,200 L0,200 Z" fill="url(#ga)"/>
+<path d="M0,129 L50,118 L100,124 L150,106 L200,97 L250,101 L300,80 L350,72 L400,76 L450,55 L500,46 L550,30" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</svg>
+<div class="lbl"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+</section>
+
+<section class="cd">
+<div class="ch"><div><div class="ttl">Upcoming tasks</div><div class="sm">4 open this week</div></div><a class="lk" href="#">View all</a></div>
+<label class="task"><input type="checkbox"><div class="grow"><div class="nm">Send renewal proposal</div><div class="mt">Acme Studio · Due Dec 29</div></div><span class="chip od">High</span></label>
+<label class="task"><input type="checkbox"><div class="grow"><div class="nm">Follow up on invoice #1045</div><div class="mt">Northwind Retail · Due Dec 28</div></div><span class="chip od">High</span></label>
+<label class="task"><input type="checkbox"><div class="grow"><div class="nm">Prepare Q1 forecast</div><div class="mt">Finance · Due Jan 5</div></div><span class="chip pd">Medium</span></label>
+<label class="task"><input type="checkbox"><div class="grow"><div class="nm">Review onboarding checklist</div><div class="mt">Operations · Due Jan 8</div></div><span class="chip ok">Low</span></label>
+</section>
+</div>
+
+<div class="g21">
+<section class="cd">
+<div class="ch"><div><div class="ttl">Recent transactions</div><div class="sm">Last five invoices</div></div><a class="lk" href="#">View all</a></div>
+<div class="tw"><table>
+<thead><tr><th>Client</th><th>Invoice</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+<tbody>
+<tr><td><b>Acme Studio</b></td><td>#1048</td><td>$4,200</td><td><span class="chip ok">Paid</span></td><td>Dec 26</td></tr>
+<tr><td><b>Brightline Co.</b></td><td>#1047</td><td>$1,850</td><td><span class="chip pd">Pending</span></td><td>Dec 25</td></tr>
+<tr><td><b>Harbor Labs</b></td><td>#1046</td><td>$960</td><td><span class="chip ok">Paid</span></td><td>Today</td></tr>
+<tr><td><b>Northwind Retail</b></td><td>#1045</td><td>$7,300</td><td><span class="chip od">Overdue</span></td><td>Dec 21</td></tr>
+<tr><td><b>Pixel &amp; Pine</b></td><td>#1044</td><td>$2,640</td><td><span class="chip ok">Paid</span></td><td>Dec 20</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="cd">
+<div class="ch"><div><div class="ttl">Recent customers</div><div class="sm">Newest and most active</div></div><a class="lk" href="#">View all</a></div>
+<div class="row" style="margin-top:8px"><span class="av2">AS</span><div class="grow"><div class="nm">Acme Studio</div><div class="mt">Enterprise</div></div><span class="amt">$48.2k</span></div>
+<div class="row"><span class="av2">BC</span><div class="grow"><div class="nm">Brightline Co.</div><div class="mt">Growth</div></div><span class="amt">$21.6k</span></div>
+<div class="row"><span class="av2">HL</span><div class="grow"><div class="nm">Harbor Labs</div><div class="mt">Starter</div></div><span class="amt">$8.9k</span></div>
+<div class="row"><span class="av2">PP</span><div class="grow"><div class="nm">Pixel &amp; Pine</div><div class="mt">Growth · New</div></div><span class="amt">$2.6k</span></div>
+</section>
+</div>
+
+<section class="cd">
+<div class="ch"><div><div class="ttl">Activity timeline</div><div class="sm">Latest across your workspace</div></div></div>
+<div class="tl" style="margin-top:20px">
+<div class="ti"><i class="g"></i><div><div>Invoice #1046 paid by <b>Harbor Labs</b></div><div class="mt">$960 · 2 hours ago</div></div></div>
+<div class="ti"><i></i><div><div>Invoice #1048 sent to <b>Acme Studio</b></div><div class="mt">$4,200 · 5 hours ago</div></div></div>
+<div class="ti"><i class="r"></i><div><div>Invoice #1045 is overdue for <b>Northwind Retail</b></div><div class="mt">$7,300 · Today, 9:00 AM</div></div></div>
+<div class="ti"><i class="a"></i><div><div>New customer added: <b>Pixel &amp; Pine</b></div><div class="mt">Growth plan · Yesterday</div></div></div>
+</div>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NEXORA — Manage Your Business. Smarter.</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--navy:#0B1A3A;--navy2:#13264F;--muted:#5C6780;--line:#E6EAF2;--blue:#3B82F6;--blue2:#6AA6FF}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--navy);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;transition:color .2s}
+a:hover{color:var(--blue)}
+.w{max-width:1160px;margin:0 auto;padding:0 32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:10px;font:600 15px/1 Inter,sans-serif;border:1px solid transparent;transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px)}
+.bp{background:linear-gradient(135deg,var(--blue),#2563EB);color:#fff;box-shadow:0 8px 22px rgba(59,130,246,.35)}
+.bp:hover{color:#fff}
+.bn{background:var(--navy);color:#fff}
+.bn:hover{color:#fff;background:var(--navy2)}
+.bs{background:#fff;color:var(--navy);border-color:var(--line)}
+.bs:hover{border-color:#C9D3E6;color:var(--navy)}
+.eb{font:600 12px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+h2{font:800 44px/1.1 Inter;letter-spacing:-.02em;margin:14px 0 0}
+.lead{font-size:18px;line-height:1.6;color:var(--muted);margin:16px 0 0}
+section{padding:112px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(11,26,58,.08);border-color:#D5DDEB}
+.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#EEF4FF;color:var(--blue)}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.li{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--muted);margin-top:12px}
+.li::before{content:"";width:6px;height:6px;border-radius:3px;background:var(--blue);flex:none}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.1s}.d2{animation-delay:.22s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--blue);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);line-height:1.65;margin:14px 0 0;font-size:15px}
+.fl{color:#A9B6D3;font-size:14px;display:grid;gap:10px}
+.fl a:hover{color:#fff}
+@media (prefers-reduced-motion: reduce){.rise{animation:none}.btn,.card,a{transition:none}.btn:hover,.card:hover{transform:none}}
+@media (max-width:900px){h2{font-size:34px}section{padding:72px 0}.g3,.g2,.g4{grid-template-columns:1fr!important}.nl{display:none!important}.dsh{grid-template-columns:1fr!important}.dsb{display:none!important}.h1{font-size:44px!important}}
+</style>
+</helmet>
+
+<nav style="position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)">
+<div class="w" style="height:72px;display:flex;align-items:center;gap:40px">
+<a href="#" style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:.02em"><span style="width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;display:grid;place-items:center;font-size:15px">N</span>NEXORA</a>
+<div class="nl" style="display:flex;gap:28px;font-size:15px;font-weight:500;color:var(--muted)"><a href="#features">Features</a><a href="#solutions">Solutions</a><a href="#pricing">Pricing</a><a href="#about">About</a></div>
+<div style="margin-left:auto;display:flex;gap:12px;align-items:center"><a class="btn bs" href="#" style="height:40px;border:none;background:none;box-shadow:none">Login</a><a class="btn bn" href="#" style="height:40px">Get Started</a></div>
+</div>
+</nav>
+
+<section id="top" style="padding-top:96px;padding-bottom:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(59,130,246,.16),transparent 70%)">
+<div class="w" style="text-align:center">
+<div class="rise" style="display:inline-flex;gap:10px;align-items:center;padding:6px 14px 6px 6px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;font-weight:500;color:var(--muted)"><span style="background:#EEF4FF;color:var(--blue);border-radius:999px;padding:4px 10px;font-weight:600">New</span>AI Business Assistant is here</div>
+<h1 class="rise d1 h1" style="font:800 68px/1.04 Inter;letter-spacing:-.035em;margin:26px auto 0;max-width:900px">Everything Your Business Needs, <span style="background:linear-gradient(90deg,var(--navy),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent">In One Place.</span></h1>
+<p class="rise d1 lead" style="max-width:640px;margin-left:auto;margin-right:auto">Manage customers, invoices, payments and business analytics with one intelligent platform.</p>
+<div class="rise d2" style="display:flex;gap:14px;justify-content:center;margin-top:36px;flex-wrap:wrap"><a class="btn bp" href="#" style="min-width:160px">Start Free</a><a class="btn bs" href="#features" style="min-width:160px">Explore Features</a></div>
+<div class="rise d2 dsh" style="display:grid;max-width:980px;margin:64px auto 0;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 40px 80px -24px rgba(11,26,58,.25),0 0 0 6px rgba(59,130,246,.06);overflow:hidden;text-align:left">
+<div style="height:44px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px;padding:0 16px"><i class="dot" style="background:#FF5F57"></i><i class="dot" style="background:#FEBC2E"></i><i class="dot" style="background:#28C840"></i><span style="margin:0 auto;font-size:12px;color:var(--muted)">app.nexora.io / overview</span></div>
+<div style="display:grid;grid-template-columns:180px 1fr">
+<aside class="dsb" style="border-right:1px solid var(--line);padding:20px 14px;font-size:14px;color:var(--muted);display:grid;gap:4px;align-content:start"><b style="color:var(--navy);margin:0 0 12px 10px">NEXORA</b><span style="background:#EEF4FF;color:var(--blue);font-weight:600;border-radius:8px;padding:9px 10px">Overview</span><span style="padding:9px 10px">Customers</span><span style="padding:9px 10px">Invoices</span><span style="padding:9px 10px">Payments</span><span style="padding:9px 10px">Tasks</span></aside>
+<div style="padding:24px;display:grid;gap:16px">
+<div class="g3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+<div style="border:1px solid var(--line);border-radius:12px;padding:16px"><div style="font-size:13px;color:var(--muted)">Revenue</div><div style="font:800 26px Inter;margin-top:8px;letter-spacing:-.02em">$84,260</div><div style="font-size:13px;color:#15803D;font-weight:600;margin-top:4px">+12.4% this month</div></div>
+<div style="border:1px solid var(--line);border-radius:12px;padding:16px"><div style="font-size:13px;color:var(--muted)">Open invoices</div><div style="font:800 26px Inter;margin-top:8px;letter-spacing:-.02em">128</div><div style="font-size:13px;color:var(--muted);margin-top:4px">9 due this week</div></div>
+<div style="border:1px solid var(--line);border-radius:12px;padding:16px"><div style="font-size:13px;color:var(--muted)">Active customers</div><div style="font:800 26px Inter;margin-top:8px;letter-spacing:-.02em">1,842</div><div style="font-size:13px;color:#15803D;font-weight:600;margin-top:4px">+86 this month</div></div>
+</div>
+<div class="g2" style="display:grid;grid-template-columns:1.9fr 1fr;gap:14px">
+<div style="border:1px solid var(--line);border-radius:12px;padding:18px"><div style="font-weight:600;font-size:14px">Revenue growth</div>
+<div style="display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:20px"><i style="flex:1;height:40%;border-radius:6px 6px 2px 2px;background:linear-gradient(#6AA6FF,#2563EB)"></i><i style="flex:1;height:55%;border-radius:6px 6px 2px 2px;background:linear-gradient(#6AA6FF,#2563EB)"></i><i style="flex:1;height:48%;border-radius:6px 6px 2px 2px;background:linear-gradient(#6AA6FF,#2563EB)"></i><i style="flex:1;height:66%;border-radius:6px 6px 2px 2px;background:linear-gradient(#6AA6FF,#2563EB)"></i><i style="flex:1;height:60%;border-radius:6px 6px 2px 2px;background:linear-gradient(#6AA6FF,#2563EB)"></i><i style="flex:1;height:76%;border-radius:6px 6px 2px 2px;background:linear-gradient(#6AA6FF,#2563EB)"></i><i style="flex:1;height:72%;border-radius:6px 6px 2px 2px;background:linear-gradient(#6AA6FF,#2563EB)"></i><i style="flex:1;height:88%;border-radius:6px 6px 2px 2px;background:linear-gradient(#6AA6FF,#2563EB)"></i><i style="flex:1;height:84%;border-radius:6px 6px 2px 2px;background:linear-gradient(#6AA6FF,#2563EB)"></i><i style="flex:1;height:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(#6AA6FF,#2563EB)"></i></div></div>
+<div style="border:1px solid var(--line);border-radius:12px;padding:18px;font-size:14px"><div style="font-weight:600">Recent payments</div>
+<div style="display:flex;justify-content:space-between;margin-top:16px"><span>Acme Studio</span><b>$4,200</b></div>
+<div style="display:flex;justify-content:space-between;margin-top:14px"><span>Brightline Co.</span><b>$1,850</b></div>
+<div style="display:flex;justify-content:space-between;margin-top:14px"><span>Harbor Labs</span><b>$960</b></div></div>
+</div></div></div></div>
+</div>
+</section>
+
+<section id="features" style="padding-top:160px">
+<div class="w">
+<div style="text-align:center"><div class="eb">Features</div><h2>Run the whole business from one place.</h2><p class="lead" style="margin-left:auto;margin-right:auto;max-width:620px">Six connected tools that share one source of truth for your customers, money and work.</p></div>
+<div class="g3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px">
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3 style="font-size:18px;margin:20px 0 0">Customer Management</h3><p class="lead" style="font-size:15px;margin-top:10px">Every contact, conversation and purchase history in one profile.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><h3 style="font-size:18px;margin:20px 0 0">Invoice Management</h3><p class="lead" style="font-size:15px;margin-top:10px">Create, send and track invoices, with reminders for late payments.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3 style="font-size:18px;margin:20px 0 0">Business Analytics</h3><p class="lead" style="font-size:15px;margin-top:10px">Live dashboards for revenue, growth and cash flow, updated as you work.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div><h3 style="font-size:18px;margin:20px 0 0">Payment Tracking</h3><p class="lead" style="font-size:15px;margin-top:10px">See who has paid, what is outstanding and what is coming in next.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></svg></div><h3 style="font-size:18px;margin:20px 0 0">Task Management</h3><p class="lead" style="font-size:15px;margin-top:10px">Assign follow-ups and deadlines to your team, tied to each customer.</p></div>
+<div class="card" style="background:linear-gradient(160deg,#fff,#EEF4FF)"><div class="ic" style="background:var(--navy);color:#fff"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></div><h3 style="font-size:18px;margin:20px 0 0">AI Business Assistant</h3><p class="lead" style="font-size:15px;margin-top:10px">Ask questions in plain language and get answers drawn from your own data.</p></div>
+</div>
+</div>
+</section>
+
+<section id="solutions" style="background:var(--navy);color:#fff">
+<div class="w">
+<div style="text-align:center"><div class="eb" style="color:var(--blue2)">How it works</div><h2 style="color:#fff">Up and running in three steps.</h2></div>
+<div class="g3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px">
+<div style="border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:32px;background:rgba(255,255,255,.04)"><div style="font:800 14px Inter;color:var(--blue2)">01</div><h3 style="font-size:22px;margin:18px 0 0">Create Your Account</h3><p style="color:#A9B6D3;line-height:1.6;margin:12px 0 0;font-size:15px">Sign up in minutes and set up your business profile, currency and team.</p></div>
+<div style="border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:32px;background:rgba(255,255,255,.04)"><div style="font:800 14px Inter;color:var(--blue2)">02</div><h3 style="font-size:22px;margin:18px 0 0">Manage Your Business</h3><p style="color:#A9B6D3;line-height:1.6;margin:12px 0 0;font-size:15px">Import customers, send invoices and log payments from one workspace.</p></div>
+<div style="border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:32px;background:rgba(255,255,255,.04)"><div style="font:800 14px Inter;color:var(--blue2)">03</div><h3 style="font-size:22px;margin:18px 0 0">Track Your Growth</h3><p style="color:#A9B6D3;line-height:1.6;margin:12px 0 0;font-size:15px">Watch revenue, cash flow and customer trends update in real time.</p></div>
+</div>
+</div>
+</section>
+
+<section id="pricing">
+<div class="w">
+<div style="text-align:center"><div class="eb">Pricing</div><h2>Simple plans that grow with you.</h2><p class="lead" style="margin-left:auto;margin-right:auto">Start free. Upgrade when your business needs more.</p></div>
+<div class="g3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px;align-items:stretch">
+<div class="card" style="display:flex;flex-direction:column"><h3 style="font-size:18px;margin:0">Free</h3><p style="font-size:14px;color:var(--muted);margin:8px 0 0">For freelancers getting started.</p><div style="font:800 46px Inter;letter-spacing:-.03em;margin-top:24px">$0<span style="font-size:15px;color:var(--muted);font-weight:500"> / month</span></div><a class="btn bs" href="#" style="margin-top:28px">Start Free</a><div style="margin-top:28px;display:grid;gap:0"><div class="li">Up to 50 customers</div><div class="li">Basic invoicing</div><div class="li">Payment tracking</div></div></div>
+<div class="card" style="display:flex;flex-direction:column;background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 30px 60px -20px rgba(11,26,58,.45);position:relative"><span style="position:absolute;top:-12px;left:28px;background:linear-gradient(135deg,var(--blue),#2563EB);color:#fff;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px">Most popular</span><h3 style="font-size:18px;margin:0">Pro</h3><p style="font-size:14px;color:#A9B6D3;margin:8px 0 0">For growing teams and agencies.</p><div style="font:800 46px Inter;letter-spacing:-.03em;margin-top:24px">$29<span style="font-size:15px;color:#A9B6D3;font-weight:500"> / month</span></div><a class="btn bp" href="#" style="margin-top:28px">Choose Pro</a><div style="margin-top:28px;display:grid;gap:0;color:#fff"><div class="li" style="color:#C9D6EE">Unlimited customers</div><div class="li" style="color:#C9D6EE">Analytics and forecasts</div><div class="li" style="color:#C9D6EE">AI Business Assistant</div></div></div>
+<div class="card" style="display:flex;flex-direction:column"><h3 style="font-size:18px;margin:0">Business</h3><p style="font-size:14px;color:var(--muted);margin:8px 0 0">For companies with advanced needs.</p><div style="font:800 46px Inter;letter-spacing:-.03em;margin-top:24px">$79<span style="font-size:15px;color:var(--muted);font-weight:500"> / month</span></div><a class="btn bs" href="#" style="margin-top:28px">Contact Sales</a><div style="margin-top:28px;display:grid;gap:0"><div class="li">Everything in Pro</div><div class="li">Team roles and permissions</div><div class="li">Priority support</div></div></div>
+</div>
+</div>
+</section>
+
+<section id="about" style="padding-top:0">
+<div class="w">
+<div style="text-align:center"><div class="eb">Testimonials</div><h2>Teams that run on NEXORA.</h2></div>
+<div class="g3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px">
+<div class="card"><p style="font-size:16px;line-height:1.65;margin:0;color:var(--navy)">“Placeholder customer quote about saving time on invoicing and follow-ups.”</p><div style="margin-top:24px;font-size:14px"><b>[Customer name]</b><div style="color:var(--muted);margin-top:2px">[Role], [Company]</div></div></div>
+<div class="card"><p style="font-size:16px;line-height:1.65;margin:0;color:var(--navy)">“Placeholder customer quote about clear revenue dashboards and cash flow.”</p><div style="margin-top:24px;font-size:14px"><b>[Customer name]</b><div style="color:var(--muted);margin-top:2px">[Role], [Company]</div></div></div>
+<div class="card"><p style="font-size:16px;line-height:1.65;margin:0;color:var(--navy)">“Placeholder customer quote about one workspace replacing five tools.”</p><div style="margin-top:24px;font-size:14px"><b>[Customer name]</b><div style="color:var(--muted);margin-top:2px">[Role], [Company]</div></div></div>
+</div>
+</div>
+</section>
+
+<section style="padding-top:0">
+<div class="w" style="max-width:800px">
+<div style="text-align:center"><div class="eb">FAQ</div><h2>Common questions.</h2></div>
+<div style="margin-top:48px;border-top:1px solid var(--line)">
+<details open><summary>Is there a free plan?</summary><p>Yes. The Free plan includes core customer management, basic invoicing and payment tracking at no cost.</p></details>
+<details><summary>Can I change plans later?</summary><p>Yes. You can upgrade or downgrade at any time, and changes take effect on your next billing cycle.</p></details>
+<details><summary>How secure is my business data?</summary><p>Your data is encrypted in transit and at rest, and access is controlled by role-based permissions.</p></details>
+<details><summary>Does NEXORA work with my payment provider?</summary><p>NEXORA supports common payment providers. Check the integrations page for the full, current list.</p></details>
+<details><summary>Can my team use one account?</summary><p>Yes. Invite team members and assign roles so each person sees only what they need.</p></details>
+</div>
+</div>
+</section>
+
+<footer style="background:var(--navy);color:#fff;padding:80px 0 40px">
+<div class="w">
+<div class="g4" style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px">
+<div><div style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px"><span style="width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#fff,var(--blue2));color:var(--navy);display:grid;place-items:center;font-size:15px">N</span>NEXORA</div><p style="color:#A9B6D3;font-size:14px;line-height:1.6;max-width:300px;margin-top:16px">Manage Your Business. Smarter.</p></div>
+<div><div style="font-weight:600;font-size:14px">Product</div><div class="fl" style="margin-top:16px"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#">Integrations</a></div></div>
+<div><div style="font-weight:600;font-size:14px">Company</div><div class="fl" style="margin-top:16px"><a href="#about">About</a><a href="#">Careers</a><a href="#">Contact</a></div></div>
+<div><div style="font-weight:600;font-size:14px">Legal</div><div class="fl" style="margin-top:16px"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a></div></div>
+</div>
+<div style="margin-top:64px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);color:#7D8BAA;font-size:13px">© 2026 NEXORA. All rights reserved.</div>
+</div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5200}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
